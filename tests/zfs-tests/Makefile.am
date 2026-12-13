@@ -5,8 +5,12 @@ include $(srcdir)/%D%/cmd/Makefile.am
 
 
 scripts_zfs_tests_functional_libzfsdir = $(datadir)/$(PACKAGE)/zfs-tests/tests/functional/libzfs
-scripts_zfs_tests_functional_libzfs_PROGRAMS = %D%/tests/functional/libzfs/many_fds
+scripts_zfs_tests_functional_libzfs_PROGRAMS = \
+	%D%/tests/functional/libzfs/many_fds \
+	%D%/tests/functional/libzfs/run_process_fds
 %C%_tests_functional_libzfs_many_fds_LDADD = \
+	libzfs.la
+%C%_tests_functional_libzfs_run_process_fds_LDADD = \
 	libzfs.la
 
 scripts_zfs_tests_functional_hkdfdir = $(datadir)/$(PACKAGE)/zfs-tests/tests/functional/hkdf
